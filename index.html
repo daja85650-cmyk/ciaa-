@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hati untuk Kamu</title>
+    <style>
+        body { margin: 0; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        .heart { position: relative; width: 200px; height: 200px; }
+        .text {
+            position: absolute;
+            color: #ff2b2b;
+            font-family: Arial;
+            font-size: 10px;
+            white-space: nowrap;
+            text-shadow: 0 0 5px #ff0000;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart" id="heart"></div>
+    <script>
+        const container = document.getElementById('heart');
+        const total = 60; // Jumlah tulisan
+        for (let i = 0; i < total; i++) {
+            const t = (i / total) * 2 * Math.PI;
+            // Rumus matematika bentuk hati
+            const x = 160 * Math.pow(Math.sin(t), 3);
+            const y = -(130 * Math.cos(t) - 50 * Math.cos(2*t) - 20 * Math.cos(3*t) - 10 * Math.cos(4*t));
+            
+            const span = document.createElement('span');
+            span.className = 'text';
+            span.innerText = 'I Love You';
+            span.style.left = `${x/2 + 100}px`;
+            span.style.top = `${y/2 + 100}px`;
+            span.style.animationDelay = `${i * 0.05}s`;
+            container.appendChild(span);
+        }
+    </script>
+</body>
+</html>
